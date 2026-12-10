@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<circuit>
+  <version>2</version>
+  <attributes/>
+  <visualElements>
+    <visualElement>
+      <elementName>COD_Display.dig</elementName>
+      <elementAttributes/>
+      <pos x="1120" y="200"/>
+    </visualElement>
+    <visualElement>
+      <elementName>COD_Display.dig</elementName>
+      <elementAttributes/>
+      <pos x="1120" y="420"/>
+    </visualElement>
+  </visualElements>
+  <wires/>
+  <measurementOrdering/>
+</circuit>
