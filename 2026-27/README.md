@@ -1,7 +1,7 @@
 # Sistemes Digitals — Curs 2026-27
 
 - [Projecte Sistemes Combinacionals: ALU de 3 bits](#projecte-sistemes-combinacionals--alu-de-3-bits)
-- [Projecte Sistemes Seqüencials](#projecte-sistemes-seqüencials)
+- [Projecte Sistemes Seqüencials: Rellotge d'escacs](#projecte-sistemes-seqüencials--rellotge-descacs)
 
 ---
 
@@ -59,23 +59,86 @@ Displays de 7 segments (valor i signe): **A** / **sA**, **B** / **sB**, **R** / 
 
 ---
 
-## Projecte Sistemes Seqüencials
+## Projecte Sistemes Seqüencials — Rellotge d'escacs
 
-> 🚧 **Pendent.** Aquesta secció es completarà quan es publiqui l'enunciat.
+<!-- Afegir aquí una captura de solucio.dig -->
 
-📁 `Projecte - Sistemes Sequencials/` *(encara buida)*
+📁 [`Projecte - Sistemes Sequencials/`](Projecte%20-%20Sistemes%20Sequencials/)
 
 ### Descripció
-*Pendent*
+**Rellotge digital per a partides ràpides d'escacs**, amb dos comptadors independents (un per jugador) dels quals només n'hi pot haver un en marxa. Implementat amb **màquines d'estats factoritzades** i **flip-flops JK**.
+
+### Funcionament
+- Cada jugador comença amb **7 minuts**, que baixen fins a **0** (1 segon de simulació = 1 minut de joc).
+- Comencen les **blanques**. A l'inici els dos comptadors mostren 7 i el rellotge està aturat.
+- Només baixa el temps del jugador que té el torn. En prémer el seu polsador, el torn passa al contrari.
+- **Pausa**: cap comptador baixa i no es pot canviar de torn.
+- Si un comptador arriba a **0**, la partida acaba: els comptadors queden bloquejats, s'encén `FINAL` i s'apaguen `JB` i `JN`.
+- **Reinici** en qualsevol moment: tots dos comptadors tornen a 7, rellotge aturat i torn de les blanques.
 
 ### Entrades
-*Pendent*
+| Polsador | Descripció |
+|----------|------------|
+| `BLANQUES` | Acaba el torn de les blanques (només si estan en marxa i tenen el torn) |
+| `NEGRES` | Acaba el torn de les negres (només si estan en marxa i tenen el torn) |
+| `INICIPAUSA` | Inicia, pausa o reprèn el rellotge |
+| `REINICI` | Restableix les condicions inicials |
 
 ### Sortides
-*Pendent*
+| Senyal | Descripció |
+|--------|------------|
+| Displays de 7 segments | Temps restant de cada jugador (7–0) |
+| `JB` / `JN` | LED de torn de les blanques / negres |
+| `FINAL` | LED de partida acabada |
 
 ### Disseny
-*Pendent* (diagrama d'estats, codificació, tipus de flip-flop)
+El problema es factoritza en **una màquina de torns** i **dos comptadors** idèntics. Totes dues són **màquines de Moore**: les sortides només depenen de l'estat. Rellotge amb període d'**1 segon**.
+
+- **Entrades codificades** (`COD_Entrades`): `X2` = `REINICI`, i `X1 X0` codifica la resta de polsadors:
+
+  | X1 X0 | Acció |
+  |-------|-------|
+  | `00` | cap polsador |
+  | `01` | BLANQUES |
+  | `10` | NEGRES |
+  | `11` | INICIPAUSA |
+
+- **Màquina de torns** (`Turnos`, 2 flip-flops JK, `Q1 Q0`):
+
+  | Q1 Q0 | Estat | LED |
+  |-------|-------|-----|
+  | `00` | Torn blanques, aturat (estat inicial) | JB |
+  | `01` | Torn blanques, en marxa | JB |
+  | `10` | Torn negres, en marxa | JN |
+  | `11` | Torn negres, en pausa | JN |
+
+- **Comptador** (`Contador`, 3 flip-flops JK): l'estat `000` és el 7 i el `111` és el 0. Es controla amb `Y1 Y0`:
+
+  | Y1 Y0 | Acció |
+  |-------|-------|
+  | `00` | mantenir |
+  | `01` | descomptar (es queda a 0 quan hi arriba) |
+  | `1x` | carregar 7 |
+
+- **Control dels comptadors** (`ControlCont`): a partir de l'estat de torns i de `REINICI` genera `Y1 Y0` per a cada comptador (només descompta el del jugador en marxa).
+- **Bloqueig final** (`BloqFinal`): quan algun comptador arriba a 0, anul·la `X1 X0` i només deixa passar `REINICI`.
+
+Les taules de transicions, codificacions i entrades dels flip-flops són a `Practica Final Sistemas Secuenciales.ods` (i la còpia `.xlsx`).
 
 ### Subcircuits
-*Pendent*
+| Fitxer | Funció |
+|--------|--------|
+| `COD_Entrades` | Codifica els 4 polsadors en `X2 X1 X0` |
+| `BloqFinal` | Bloqueja els polsadors quan la partida ha acabat |
+| `Turnos` | Màquina d'estats del torn i de la pausa |
+| `ControlCont` | Senyals de control `Y1 Y0` de cada comptador |
+| `Contador` | Comptador descendent 7 → 0 amb senyal `Final` |
+| `COD_Display` | Decodificador del display de 7 segments |
+| `COD_LedsTurno` | LEDs `JB` / `JN`, apagats en acabar la partida |
+| `main` | Interconnexió de tots els blocs |
+| **`solucio`** | Circuit de nivell superior (polsadors, displays i LEDs) |
+
+### Restriccions
+- Només portes lògiques i flip-flops **JK**. Els polsadors han de ser components **Pulsador** amb els noms exactes de l'enunciat.
+- Mínim nombre d'estats i de variables, amb màquines d'estats factoritzades.
+- Disseny modular amb subcircuits i tests obligatoris.

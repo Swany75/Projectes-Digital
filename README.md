@@ -9,7 +9,7 @@ Cada curs té la seva carpeta amb un README propi que explica cada projecte: l'e
 | Curs | Sistemes Combinacionals | Sistemes Seqüencials |
 |------|-------------------------|----------------------|
 | [2025-26](2025-26/README.md) | Caixa forta amb doble autenticació | Canvi de marxes d'una bicicleta |
-| [2026-27](2026-27/README.md) | ALU de 3 bits (C2 / SM) | *Pendent* |
+| [2026-27](2026-27/README.md) | ALU de 3 bits (C2 / SM) | Rellotge d'escacs |
 
 ## Estructura
 
@@ -19,8 +19,9 @@ Projectes-Digital/
 │   ├── Projecte - Sistemes Combinacionals/
 │   └── Projecte - Sistemes Sequencials/
 └── 2026-27/
+    ├── Practiques Guiades/   (P1–P5)
     ├── Projecte - Sistemes Combinacionals/
-    └── Projecte - Sistemes Sequencials/   (pendent)
+    └── Projecte - Sistemes Sequencials/
 ```
 
 A cada projecte hi ha l'enunciat en PDF i tots els fitxers `.dig`. El circuit de nivell superior sempre es diu **`solucio.dig`**.
