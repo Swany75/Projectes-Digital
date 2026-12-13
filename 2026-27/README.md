@@ -61,7 +61,7 @@ Displays de 7 segments (valor i signe): **A** / **sA**, **B** / **sB**, **R** / 
 
 ## Projecte Sistemes Seqüencials — Rellotge d'escacs
 
-<!-- Afegir aquí una captura de solucio.dig -->
+<img alt="Circuit de nivell superior del rellotge d'escacs" src="Projecte%20-%20Sistemes%20Sequencials/solucio.jpg" />
 
 📁 [`Projecte - Sistemes Sequencials/`](Projecte%20-%20Sistemes%20Sequencials/)
 
@@ -103,14 +103,18 @@ El problema es factoritza en **una màquina de torns** i **dos comptadors** idè
   | `10` | NEGRES |
   | `11` | INICIPAUSA |
 
+  Les combinacions `101`, `110` i `111` (REINICI amb un altre polsador) són *don't care*.
+
 - **Màquina de torns** (`Turnos`, 2 flip-flops JK, `Q1 Q0`):
 
   | Q1 Q0 | Estat | LED |
   |-------|-------|-----|
-  | `00` | Torn blanques, aturat (estat inicial) | JB |
-  | `01` | Torn blanques, en marxa | JB |
-  | `10` | Torn negres, en marxa | JN |
-  | `11` | Torn negres, en pausa | JN |
+  | `00` | **PB**: pausa blanques (estat inicial) | JB |
+  | `01` | **B**: juga blanques | JB |
+  | `10` | **N**: juguen negres | JN |
+  | `11` | **PN**: pausa negres | JN |
+
+  <img alt="Diagrama d'estats de la màquina de torns" src="Projecte%20-%20Sistemes%20Sequencials/Diagrama%20Turnos.jpg" />
 
 - **Comptador** (`Contador`, 3 flip-flops JK): l'estat `000` és el 7 i el `111` és el 0. Es controla amb `Y1 Y0`:
 
@@ -118,7 +122,12 @@ El problema es factoritza en **una màquina de torns** i **dos comptadors** idè
   |-------|-------|
   | `00` | mantenir |
   | `01` | descomptar (es queda a 0 quan hi arriba) |
-  | `1x` | carregar 7 |
+  | `10` | carregar 7 (reinici) |
+  | `11` | *don't care* |
+
+  Internament funciona com un comptador ascendent, però el display mostra el valor descendent (7 → 0).
+
+  <img alt="Diagrama d'estats del comptador" src="Projecte%20-%20Sistemes%20Sequencials/Diagrama%20Contador.jpg" />
 
 - **Control dels comptadors** (`ControlCont`): a partir de l'estat de torns i de `REINICI` genera `Y1 Y0` per a cada comptador (només descompta el del jugador en marxa).
 - **Bloqueig final** (`BloqFinal`): quan algun comptador arriba a 0, anul·la `X1 X0` i només deixa passar `REINICI`.
