@@ -4,34 +4,6 @@
   <attributes/>
   <visualElements>
     <visualElement>
-      <elementName>In</elementName>
-      <elementAttributes>
-        <entry>
-          <string>rotation</string>
-          <rotation rotation="3"/>
-        </entry>
-        <entry>
-          <string>Label</string>
-          <string>Y0</string>
-        </entry>
-      </elementAttributes>
-      <pos x="400" y="60"/>
-    </visualElement>
-    <visualElement>
-      <elementName>In</elementName>
-      <elementAttributes>
-        <entry>
-          <string>rotation</string>
-          <rotation rotation="3"/>
-        </entry>
-        <entry>
-          <string>Label</string>
-          <string>Y1</string>
-        </entry>
-      </elementAttributes>
-      <pos x="340" y="60"/>
-    </visualElement>
-    <visualElement>
       <elementName>JK_FF</elementName>
       <elementAttributes>
         <entry>
@@ -60,24 +32,6 @@
         </entry>
       </elementAttributes>
       <pos x="1080" y="540"/>
-    </visualElement>
-    <visualElement>
-      <elementName>Clock</elementName>
-      <elementAttributes>
-        <entry>
-          <string>runRealTime</string>
-          <boolean>true</boolean>
-        </entry>
-        <entry>
-          <string>rotation</string>
-          <rotation rotation="3"/>
-        </entry>
-        <entry>
-          <string>Label</string>
-          <string>CLK</string>
-        </entry>
-      </elementAttributes>
-      <pos x="280" y="60"/>
     </visualElement>
     <visualElement>
       <elementName>And</elementName>
@@ -246,6 +200,284 @@
       </elementAttributes>
       <pos x="1560" y="460"/>
     </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="3"/>
+        </entry>
+        <entry>
+          <string>Label</string>
+          <string>Y1</string>
+        </entry>
+      </elementAttributes>
+      <pos x="340" y="60"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="3"/>
+        </entry>
+        <entry>
+          <string>Label</string>
+          <string>Y0</string>
+        </entry>
+      </elementAttributes>
+      <pos x="400" y="60"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Clock</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="3"/>
+        </entry>
+        <entry>
+          <string>Label</string>
+          <string>CLK</string>
+        </entry>
+      </elementAttributes>
+      <pos x="280" y="60"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Out</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Label</string>
+          <string>Final</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1580" y="780"/>
+    </visualElement>
+    <visualElement>
+      <elementName>And</elementName>
+      <elementAttributes>
+        <entry>
+          <string>wideShape</string>
+          <boolean>true</boolean>
+        </entry>
+        <entry>
+          <string>Inputs</string>
+          <int>3</int>
+        </entry>
+      </elementAttributes>
+      <pos x="1380" y="760"/>
+    </visualElement>
+  <visualElement><elementName>Testcase</elementName><elementAttributes>
+<entry><string>Label</string><string>Contador (todas las transiciones)</string></entry>
+<entry><string>Testdata</string><testData><dataString>Y1 Y0 CLK A B C D E F G H Final
+# estado 000, Y1Y0=00
+1 0 C  1 1 1 0 0 0 0 0 0
+0 0 C  1 1 1 0 0 0 0 0 0
+# estado 000, Y1Y0=01
+1 0 C  1 1 1 0 0 0 0 0 0
+0 1 C  1 0 1 1 1 1 1 0 0
+# estado 000, Y1Y0=10
+1 0 C  1 1 1 0 0 0 0 0 0
+1 0 C  1 1 1 0 0 0 0 0 0
+# estado 000, Y1Y0=11
+1 0 C  1 1 1 0 0 0 0 0 0
+1 1 C  1 0 1 1 1 1 1 0 0
+# estado 001, Y1Y0=00
+1 0 C  1 1 1 0 0 0 0 0 0
+0 1 C  1 0 1 1 1 1 1 0 0
+0 0 C  1 0 1 1 1 1 1 0 0
+# estado 001, Y1Y0=01
+1 0 C  1 1 1 0 0 0 0 0 0
+0 1 C  1 0 1 1 1 1 1 0 0
+0 1 C  1 0 1 1 0 1 1 0 0
+# estado 001, Y1Y0=10
+1 0 C  1 1 1 0 0 0 0 0 0
+0 1 C  1 0 1 1 1 1 1 0 0
+1 0 C  1 1 1 0 0 0 0 0 0
+# estado 001, Y1Y0=11
+1 0 C  1 1 1 0 0 0 0 0 0
+0 1 C  1 0 1 1 1 1 1 0 0
+1 1 C  1 0 1 1 0 1 1 0 0
+# estado 010, Y1Y0=00
+1 0 C  1 1 1 0 0 0 0 0 0
+0 1 C  1 0 1 1 1 1 1 0 0
+0 1 C  1 0 1 1 0 1 1 0 0
+0 0 C  1 0 1 1 0 1 1 0 0
+# estado 010, Y1Y0=01
+1 0 C  1 1 1 0 0 0 0 0 0
+0 1 C  1 0 1 1 1 1 1 0 0
+0 1 C  1 0 1 1 0 1 1 0 0
+0 1 C  0 1 1 0 0 1 1 0 0
+# estado 010, Y1Y0=10
+1 0 C  1 1 1 0 0 0 0 0 0
+0 1 C  1 0 1 1 1 1 1 0 0
+0 1 C  1 0 1 1 0 1 1 0 0
+1 0 C  1 1 1 0 0 0 0 0 0
+# estado 010, Y1Y0=11
+1 0 C  1 1 1 0 0 0 0 0 0
+0 1 C  1 0 1 1 1 1 1 0 0
+0 1 C  1 0 1 1 0 1 1 0 0
+1 1 C  1 0 1 1 1 1 1 0 0
+# estado 011, Y1Y0=00
+1 0 C  1 1 1 0 0 0 0 0 0
+0 1 C  1 0 1 1 1 1 1 0 0
+0 1 C  1 0 1 1 0 1 1 0 0
+0 1 C  0 1 1 0 0 1 1 0 0
+0 0 C  0 1 1 0 0 1 1 0 0
+# estado 011, Y1Y0=01
+1 0 C  1 1 1 0 0 0 0 0 0
+0 1 C  1 0 1 1 1 1 1 0 0
+0 1 C  1 0 1 1 0 1 1 0 0
+0 1 C  0 1 1 0 0 1 1 0 0
+0 1 C  1 1 1 1 0 0 1 0 0
+# estado 011, Y1Y0=10
+1 0 C  1 1 1 0 0 0 0 0 0
+0 1 C  1 0 1 1 1 1 1 0 0
+0 1 C  1 0 1 1 0 1 1 0 0
+0 1 C  0 1 1 0 0 1 1 0 0
+1 0 C  1 1 1 0 0 0 0 0 0
+# estado 011, Y1Y0=11
+1 0 C  1 1 1 0 0 0 0 0 0
+0 1 C  1 0 1 1 1 1 1 0 0
+0 1 C  1 0 1 1 0 1 1 0 0
+0 1 C  0 1 1 0 0 1 1 0 0
+1 1 C  1 1 1 1 0 0 1 0 0
+# estado 100, Y1Y0=00
+1 0 C  1 1 1 0 0 0 0 0 0
+0 1 C  1 0 1 1 1 1 1 0 0
+0 1 C  1 0 1 1 0 1 1 0 0
+0 1 C  0 1 1 0 0 1 1 0 0
+0 1 C  1 1 1 1 0 0 1 0 0
+0 0 C  1 1 1 1 0 0 1 0 0
+# estado 100, Y1Y0=01
+1 0 C  1 1 1 0 0 0 0 0 0
+0 1 C  1 0 1 1 1 1 1 0 0
+0 1 C  1 0 1 1 0 1 1 0 0
+0 1 C  0 1 1 0 0 1 1 0 0
+0 1 C  1 1 1 1 0 0 1 0 0
+0 1 C  1 1 0 1 1 0 1 0 0
+# estado 100, Y1Y0=10
+1 0 C  1 1 1 0 0 0 0 0 0
+0 1 C  1 0 1 1 1 1 1 0 0
+0 1 C  1 0 1 1 0 1 1 0 0
+0 1 C  0 1 1 0 0 1 1 0 0
+0 1 C  1 1 1 1 0 0 1 0 0
+1 0 C  1 1 1 0 0 0 0 0 0
+# estado 100, Y1Y0=11
+1 0 C  1 1 1 0 0 0 0 0 0
+0 1 C  1 0 1 1 1 1 1 0 0
+0 1 C  1 0 1 1 0 1 1 0 0
+0 1 C  0 1 1 0 0 1 1 0 0
+0 1 C  1 1 1 1 0 0 1 0 0
+1 1 C  1 0 1 1 1 1 1 0 0
+# estado 101, Y1Y0=00
+1 0 C  1 1 1 0 0 0 0 0 0
+0 1 C  1 0 1 1 1 1 1 0 0
+0 1 C  1 0 1 1 0 1 1 0 0
+0 1 C  0 1 1 0 0 1 1 0 0
+0 1 C  1 1 1 1 0 0 1 0 0
+0 1 C  1 1 0 1 1 0 1 0 0
+0 0 C  1 1 0 1 1 0 1 0 0
+# estado 101, Y1Y0=01
+1 0 C  1 1 1 0 0 0 0 0 0
+0 1 C  1 0 1 1 1 1 1 0 0
+0 1 C  1 0 1 1 0 1 1 0 0
+0 1 C  0 1 1 0 0 1 1 0 0
+0 1 C  1 1 1 1 0 0 1 0 0
+0 1 C  1 1 0 1 1 0 1 0 0
+0 1 C  0 1 1 0 0 0 0 0 0
+# estado 101, Y1Y0=10
+1 0 C  1 1 1 0 0 0 0 0 0
+0 1 C  1 0 1 1 1 1 1 0 0
+0 1 C  1 0 1 1 0 1 1 0 0
+0 1 C  0 1 1 0 0 1 1 0 0
+0 1 C  1 1 1 1 0 0 1 0 0
+0 1 C  1 1 0 1 1 0 1 0 0
+1 0 C  1 1 1 0 0 0 0 0 0
+# estado 101, Y1Y0=11
+1 0 C  1 1 1 0 0 0 0 0 0
+0 1 C  1 0 1 1 1 1 1 0 0
+0 1 C  1 0 1 1 0 1 1 0 0
+0 1 C  0 1 1 0 0 1 1 0 0
+0 1 C  1 1 1 1 0 0 1 0 0
+0 1 C  1 1 0 1 1 0 1 0 0
+1 1 C  1 0 1 1 0 1 1 0 0
+# estado 110, Y1Y0=00
+1 0 C  1 1 1 0 0 0 0 0 0
+0 1 C  1 0 1 1 1 1 1 0 0
+0 1 C  1 0 1 1 0 1 1 0 0
+0 1 C  0 1 1 0 0 1 1 0 0
+0 1 C  1 1 1 1 0 0 1 0 0
+0 1 C  1 1 0 1 1 0 1 0 0
+0 1 C  0 1 1 0 0 0 0 0 0
+0 0 C  0 1 1 0 0 0 0 0 0
+# estado 110, Y1Y0=01
+1 0 C  1 1 1 0 0 0 0 0 0
+0 1 C  1 0 1 1 1 1 1 0 0
+0 1 C  1 0 1 1 0 1 1 0 0
+0 1 C  0 1 1 0 0 1 1 0 0
+0 1 C  1 1 1 1 0 0 1 0 0
+0 1 C  1 1 0 1 1 0 1 0 0
+0 1 C  0 1 1 0 0 0 0 0 0
+0 1 C  1 1 1 1 1 1 0 0 1
+# estado 110, Y1Y0=10
+1 0 C  1 1 1 0 0 0 0 0 0
+0 1 C  1 0 1 1 1 1 1 0 0
+0 1 C  1 0 1 1 0 1 1 0 0
+0 1 C  0 1 1 0 0 1 1 0 0
+0 1 C  1 1 1 1 0 0 1 0 0
+0 1 C  1 1 0 1 1 0 1 0 0
+0 1 C  0 1 1 0 0 0 0 0 0
+1 0 C  1 1 1 0 0 0 0 0 0
+# estado 110, Y1Y0=11
+1 0 C  1 1 1 0 0 0 0 0 0
+0 1 C  1 0 1 1 1 1 1 0 0
+0 1 C  1 0 1 1 0 1 1 0 0
+0 1 C  0 1 1 0 0 1 1 0 0
+0 1 C  1 1 1 1 0 0 1 0 0
+0 1 C  1 1 0 1 1 0 1 0 0
+0 1 C  0 1 1 0 0 0 0 0 0
+1 1 C  1 0 1 1 1 1 1 0 0
+# estado 111, Y1Y0=00
+1 0 C  1 1 1 0 0 0 0 0 0
+0 1 C  1 0 1 1 1 1 1 0 0
+0 1 C  1 0 1 1 0 1 1 0 0
+0 1 C  0 1 1 0 0 1 1 0 0
+0 1 C  1 1 1 1 0 0 1 0 0
+0 1 C  1 1 0 1 1 0 1 0 0
+0 1 C  0 1 1 0 0 0 0 0 0
+0 1 C  1 1 1 1 1 1 0 0 1
+0 0 C  1 1 1 1 1 1 0 0 1
+# estado 111, Y1Y0=01
+1 0 C  1 1 1 0 0 0 0 0 0
+0 1 C  1 0 1 1 1 1 1 0 0
+0 1 C  1 0 1 1 0 1 1 0 0
+0 1 C  0 1 1 0 0 1 1 0 0
+0 1 C  1 1 1 1 0 0 1 0 0
+0 1 C  1 1 0 1 1 0 1 0 0
+0 1 C  0 1 1 0 0 0 0 0 0
+0 1 C  1 1 1 1 1 1 0 0 1
+0 1 C  1 1 1 1 1 1 0 0 1
+# estado 111, Y1Y0=10
+1 0 C  1 1 1 0 0 0 0 0 0
+0 1 C  1 0 1 1 1 1 1 0 0
+0 1 C  1 0 1 1 0 1 1 0 0
+0 1 C  0 1 1 0 0 1 1 0 0
+0 1 C  1 1 1 1 0 0 1 0 0
+0 1 C  1 1 0 1 1 0 1 0 0
+0 1 C  0 1 1 0 0 0 0 0 0
+0 1 C  1 1 1 1 1 1 0 0 1
+1 0 C  1 1 1 0 0 0 0 0 0
+# estado 111, Y1Y0=11
+1 0 C  1 1 1 0 0 0 0 0 0
+0 1 C  1 0 1 1 1 1 1 0 0
+0 1 C  1 0 1 1 0 1 1 0 0
+0 1 C  0 1 1 0 0 1 1 0 0
+0 1 C  1 1 1 1 0 0 1 0 0
+0 1 C  1 1 0 1 1 0 1 0 0
+0 1 C  0 1 1 0 0 0 0 0 0
+0 1 C  1 1 1 1 1 1 0 0 1
+1 1 C  1 1 1 0 0 0 0 0 0
+</dataString></testData></entry></elementAttributes><pos x="280" y="900"/></visualElement>
   </visualElements>
   <wires>
     <wire>
@@ -299,6 +531,14 @@
     <wire>
       <p1 x="1460" y="460"/>
       <p2 x="1560" y="460"/>
+    </wire>
+    <wire>
+      <p1 x="560" y="780"/>
+      <p2 x="1380" y="780"/>
+    </wire>
+    <wire>
+      <p1 x="1460" y="780"/>
+      <p2 x="1580" y="780"/>
     </wire>
     <wire>
       <p1 x="1140" y="400"/>
@@ -389,6 +629,10 @@
       <p2 x="1560" y="160"/>
     </wire>
     <wire>
+      <p1 x="660" y="800"/>
+      <p2 x="1380" y="800"/>
+    </wire>
+    <wire>
       <p1 x="660" y="100"/>
       <p2 x="1240" y="100"/>
     </wire>
@@ -477,6 +721,10 @@
       <p2 x="1040" y="440"/>
     </wire>
     <wire>
+      <p1 x="460" y="760"/>
+      <p2 x="1380" y="760"/>
+    </wire>
+    <wire>
       <p1 x="1140" y="380"/>
       <p2 x="1200" y="380"/>
     </wire>
@@ -530,7 +778,11 @@
     </wire>
     <wire>
       <p1 x="460" y="20"/>
-      <p2 x="460" y="740"/>
+      <p2 x="460" y="760"/>
+    </wire>
+    <wire>
+      <p1 x="460" y="760"/>
+      <p2 x="460" y="820"/>
     </wire>
     <wire>
       <p1 x="1260" y="120"/>
@@ -542,7 +794,7 @@
     </wire>
     <wire>
       <p1 x="400" y="720"/>
-      <p2 x="400" y="740"/>
+      <p2 x="400" y="820"/>
     </wire>
     <wire>
       <p1 x="400" y="480"/>
@@ -598,7 +850,11 @@
     </wire>
     <wire>
       <p1 x="560" y="200"/>
-      <p2 x="560" y="740"/>
+      <p2 x="560" y="780"/>
+    </wire>
+    <wire>
+      <p1 x="560" y="780"/>
+      <p2 x="560" y="820"/>
     </wire>
     <wire>
       <p1 x="1200" y="60"/>
@@ -614,7 +870,7 @@
     </wire>
     <wire>
       <p1 x="340" y="580"/>
-      <p2 x="340" y="740"/>
+      <p2 x="340" y="820"/>
     </wire>
     <wire>
       <p1 x="340" y="420"/>
@@ -625,12 +881,16 @@
       <p2 x="660" y="220"/>
     </wire>
     <wire>
+      <p1 x="660" y="800"/>
+      <p2 x="660" y="820"/>
+    </wire>
+    <wire>
       <p1 x="660" y="340"/>
       <p2 x="660" y="460"/>
     </wire>
     <wire>
       <p1 x="660" y="460"/>
-      <p2 x="660" y="740"/>
+      <p2 x="660" y="800"/>
     </wire>
     <wire>
       <p1 x="660" y="220"/>
@@ -658,7 +918,7 @@
     </wire>
     <wire>
       <p1 x="500" y="600"/>
-      <p2 x="500" y="740"/>
+      <p2 x="500" y="820"/>
     </wire>
     <wire>
       <p1 x="280" y="60"/>
@@ -666,7 +926,7 @@
     </wire>
     <wire>
       <p1 x="280" y="560"/>
-      <p2 x="280" y="740"/>
+      <p2 x="280" y="820"/>
     </wire>
     <wire>
       <p1 x="280" y="400"/>
@@ -686,7 +946,7 @@
     </wire>
     <wire>
       <p1 x="600" y="680"/>
-      <p2 x="600" y="740"/>
+      <p2 x="600" y="820"/>
     </wire>
     <wire>
       <p1 x="1500" y="340"/>
@@ -706,7 +966,7 @@
     </wire>
     <wire>
       <p1 x="700" y="120"/>
-      <p2 x="700" y="740"/>
+      <p2 x="700" y="820"/>
     </wire>
   </wires>
   <measurementOrdering/>
