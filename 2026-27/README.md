@@ -7,7 +7,7 @@
 
 ## Projecte Sistemes Combinacionals — ALU de 3 bits
 
-<!-- Afegir aquí una captura de solucio.dig -->
+<img alt="Circuit de nivell superior de l'ALU de 3 bits" src="Projecte%20-%20Sistemes%20Combinacionals/solucio.png" />
 
 📁 [`Projecte - Sistemes Combinacionals/`](Projecte%20-%20Sistemes%20Combinacionals/)
 
